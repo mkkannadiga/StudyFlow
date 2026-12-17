@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="StudyFlow - A smart student task and study management platform.">
+    <title>StudyFlow | Student Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <h2>StudyFlow</h2>
+        </div>
+
+        <p class="menu-label">MENU</p>
+        <nav>
+            <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+            <a href="#tasks" class="nav-link">✓ My Tasks</a>
+            <a href="#subjects" class="nav-link">▤ Subjects</a>
+            <a href="#progress" class="nav-link">◷ Progress</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">S</div>
+                <div>
+                    <strong>Student</strong>
+                    <small>Personal Workspace</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="greeting">STUDENT WORKSPACE</p>
+                <h1>Dashboard</h1>
+            </div>
+            <div class="top-actions">
+                <span class="date" id="currentDate"></span>
+                <div class="user-avatar">S</div>
+            </div>
+        </header>
+
+        <section class="welcome-banner" id="dashboard">
+            <div>
+                <span class="welcome-tag">YOUR PRODUCTIVITY SPACE</span>
+                <h2>Stay focused. Keep growing.</h2>
+                <p>Organise your academic work and make every study session count.</p>
+            </div>
+            <div class="banner-art">📚</div>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Tasks</span>
+                    <span class="stat-icon purple">▤</span>
+                </div>
+                <h2 id="totalTasks">0</h2>
+                <p>All your study activities</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Completed</span>
+                    <span class="stat-icon green">✓</span>
+                </div>
+                <h2 id="completedTasks">0</h2>
+                <p>Successfully finished tasks</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Pending</span>
+                    <span class="stat-icon orange">◷</span>
+                </div>
+                <h2 id="pendingTasks">0</h2>
+                <p>Tasks waiting for completion</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Progress</span>
+                    <span class="stat-icon blue">↗</span>
+                </div>
+                <h2 id="progressPercent">0%</h2>
+                <p>Your overall study progress</p>
+            </div>
+        </section>
+
+        <section class="content-grid">
+
+            <div class="panel task-panel" id="tasks">
+                <div class="panel-heading">
+                    <div>
+                        <h2>My Tasks</h2>
+                        <p>Manage your academic activities</p>
+                    </div>
+                    <span class="live-status">● ACTIVE</span>
+                </div>
+
+                <form id="taskForm">
+                    <div class="form-group">
+                        <label for="taskInput">Task Name</label>
+                        <input type="text" id="taskInput"
+                            placeholder="e.g. Complete JavaScript assignment"
+                            required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="subjectInput">Subject</label>
+                            <select id="subjectInput" required>
+                                <option value="">Select Subject</option>
+                                <option>Web Development</option>
+                                <option>Java Programming</option>
+                                <option>Database Management</option>
+                                <option>Computer Science</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="priorityInput">Priority</label>
+                            <select id="priorityInput">
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+                                <option value="Low">Low</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dueDate">Due Date</label>
+                        <input type="date" id="dueDate">
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        + Add New Task
+                    </button>
+                </form>
+
+                <div class="task-list-header">
+                    <h3>Task List</h3>
+                    <span id="taskCount">0 tasks</span>
+                </div>
+
+                <div id="taskList" class="task-list">
+                    <div class="empty-state">
+                        <span>📝</span>
+                        <h3>No tasks yet</h3>
+                        <p>Add your first study task to get started.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-column">
+
+                <div class="panel progress-panel" id="progress">
+                    <h2>Study Progress</h2>
+                    <p>Your overall completion status</p>
+
+                    <div class="progress-circle">
+                        <div>
+                            <strong id="circlePercent">0%</strong>
+                            <small>Completed</small>
+                        </div>
+                    </div>
+
+                    <div class="progress-info">
+                        <span>Completed Tasks</span>
+                        <strong id="progressCompleted">0</strong>
+                    </div>
+                    <div class="progress-info">
+                        <span>Remaining Tasks</span>
+                        <strong id="progressPending">0</strong>
+                    </div>
+                </div>
+
+                <div class="panel subjects-panel" id="subjects">
+                    <h2>My Subjects</h2>
+                    <p>Organise your learning</p>
+
+                    <div class="subject-item">
+                        <span class="subject-dot purple-dot"></span>
+                        <span>Web Development</span>
+                    </div>
+                    <div class="subject-item">
+                        <span class="subject-dot blue-dot"></span>
+                        <span>Java Programming</span>
+                    </div>
+                    <div class="subject-item">
+                        <span class="subject-dot green-dot"></span>
+                        <span>Database Management</span>
+                    </div>
+                    <div class="subject-item">
+                        <span class="subject-dot orange-dot"></span>
+                        <span>Computer Science</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 StudyFlow. Designed for smarter learning.</p>
+            <span>Student Task Management System</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
